@@ -1,0 +1,89 @@
+// Active: 1796161065503@@ManoBodes@null@sample_mflix
+
+    //EX FACIL
+
+//ex01
+db('sample_mflix').collection('movies').find().limit(100)
+
+//ex02
+db('sample_mflix').collection('movies').find({},{title: 1, year: 1})
+
+//OU
+
+db('sample_mflix').collection('movies').aggregate([
+    {
+        $project:{
+            title: 1,
+            year: 1,
+            _id: 0,
+        },
+    },
+]).limit(100);
+
+//ex03
+db('sample_mflix').collection('movies').find({year: 2000}).limit(100)
+
+//ex04
+db('sample_mflix').collection('movies').find({year:{$gt:2010}}).limit(100)
+
+//ex05
+db('sample_mflix').collection('movies').find({genres:"Action"}).limit(100)
+
+//ex06
+db('sample_mflix').collection('movies').find({runtime:{$gt:120}}).limit(100)
+
+//ex07
+db('sample_mflix').collection('movies').find().limit(10)
+
+//ex08
+db('sample_mflix').collection('movies').find().skip(10)
+
+//ex09
+db('sample_mflix').collection('movies').find().sort({year: 1}).limit(100)
+
+//ex10
+db('sample_mflix').collection('movies').find().sort({year: -1}).limit(100)
+
+//ex011
+db('sample_mflix').collection('movies').find(
+    {
+        title:{
+            $regex:"Star"
+        },
+    },
+).limit(1000)
+
+//ex12
+db('sample_mflix').collection('movies').countDocuments()
+
+//ex13
+db('sample_mflix').collection('movies').countDocuments({genres: "Comedy"})
+
+//ex14
+db('sample_mflix').collection('movies').countDocuments({
+    "genres.2":{
+        $exists:true
+    },
+});
+
+//ex15
+db('sample_mflix').collection('movies').find({"imdb.rating":{$gt: 8}})
+
+//ex16
+db('sample_mflix').collection('movies').find({"imdb.rating":{$in:[null,""]}})
+
+//ex17
+db('sample_mflix').collection('movies').find({year:{$gt:1989,$lt:2001}}).sort({year:1})
+
+//ex18
+db('sample_mflix').collection('movies').find({languages:"English"}).limit(100)
+
+//ex19
+db('sample_mflix').collection('movies').find({
+    "languages.1":{
+        $exists:true
+    },
+});
+
+//ex20
+db('sample_mflix').collection('movies').find({directors :"Steven Spielberg"})
