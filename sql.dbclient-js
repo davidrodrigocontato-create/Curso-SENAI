@@ -1,0 +1,83 @@
+// Active: 1796161065503@@ManoBodes@null@sample_mflix
+
+    //EX medio
+
+//ex01
+db('sample_mflix').collection('movies').find({"cast.3": {$exists:true}})
+
+//ex02
+db('sample_mflix').collection('movies').find().project({title: 1,cast:{$slice: 3}, _id:0})
+
+
+//ex03
+db('sample_mflix').collection('movies').find({cast :"Tom Hanks"})
+
+//ex04
+db('sample_mflix').collection('movies').find({"countries.1": {$exists:true}})
+
+//ex05
+db('sample_mflix').collection('movies').find({"awards.wins":{$gt: 5}})
+
+//ex06
+db('sample_mflix').collection('movies').aggregate([
+    {
+        $project:{
+            title:1,
+            totalGeneros:{
+                $size:{
+                    $ifNull:["$genres",[]]
+                },
+            },
+    _id:0},
+    },
+]);
+
+//ex07
+db('sample_mflix').collection('movies').find({"imdb.votes":{$gt: 10000}})
+
+//ex08
+db('sample_mflix').collection('movies').find({"tomatoes.viewer.rating":{$gt: 4}})
+
+//ex09
+db('sample_mflix').collection('movies').aggregate([
+    {
+        $project:{
+            title: 1,
+            genres: 1,
+            imdb: 1,
+            _id: 0,
+        },
+    },
+])
+
+//ex10
+db('sample_mflix').collection('movies').find({"writers.2": {$exists:true}})
+
+//ex011
+db('sample_mflix').collection('comments').find({email: "john_bishop@fakegmail.com"})
+
+//ex12
+db('sample_mflix').collection('movies').find().sort({"imdb.rating": -1, year: -1})
+
+//ex13
+
+
+//ex14
+
+
+//ex15
+
+
+//ex16
+
+
+//ex17
+
+
+//ex18
+
+
+//ex19
+
+
+//ex20
